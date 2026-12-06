@@ -1,0 +1,6 @@
+Vega-Lite chart examples: University of Washington Interactive Data Lab. See VEGA-LICENSE.txt.
+UpSetPlot example: UpSetPlot contributors. See UPSETPLOT-LICENSE.txt.
+Google Charts organisation chart: Google, unchanged. https://developers.google.com/chart/interactive/docs/gallery
+Creative Commons Attribution 4.0: https://creativecommons.org/licenses/by/4.0/
+Venn diagram cmyk: Verycurve, unchanged. https://commons.wikimedia.org/wiki/File:Venn_diagram_cmyk.svg
+Creative Commons Attribution-ShareAlike 3.0: https://creativecommons.org/licenses/by-sa/3.0/
