@@ -3565,6 +3565,411 @@
       "img": "slides/07-044.webp"
     },
     {
+      "id": "08-001",
+      "lecture": 8,
+      "page": 1,
+      "title": "Graphs and Networks",
+      "group": "Graph foundations and tasks",
+      "text": "Visualization\nGraphs and Networks",
+      "img": "slides/08-001.jpg"
+    },
+    {
+      "id": "08-002",
+      "lecture": 8,
+      "page": 2,
+      "title": "Acknowledgements",
+      "group": "Graph foundations and tasks",
+      "text": "Acknowledgements\n• Based on lectures by\n - Jock D. Mackinlay, Xerox PARC\n - Chris North, Virginia Tech\n - John Stasko, Georgia Tech, College of Computing\n - Harald Reiterer, Universität Konstanz\n - Daniel A. Keim, Universität Konstanz\n - Jeff Heer, Stanford University\n - Also based on slides and talks by T. Munzner and her book: Tamara Munzner. Visualization\n   Analysis and Design. A K Peters Visualization Series, CRC Press, 2014.",
+      "img": "slides/08-002.jpg"
+    },
+    {
+      "id": "08-003",
+      "lecture": 8,
+      "page": 3,
+      "title": "Data Space",
+      "group": "Graph foundations and tasks",
+      "text": "Data Space\n• Multi-Attribute databases\n• Set-based data\n• Time Series\n• Trees/Hierarchies: directories,…\n• Networks/Graphs: web, communications,…\n• Maps (optional)\n• Unstructured data, e.g. document collections: digital libraries,…",
+      "img": "slides/08-003.jpg"
+    },
+    {
+      "id": "08-004",
+      "lecture": 8,
+      "page": 4,
+      "title": "Further Resources",
+      "group": "Graph foundations and tasks",
+      "text": "More Infos\n• Tamara Munzner’s talk on node-link diagrams http://video.google.com/videoplay?docid=-6229232330597040086\n• Mike Bostock - D3\n   http://vimeo.com/29458354\n• Interesting toolkit:\n   http://blog.thejit.org/javascript-information-visualization-toolkit-jit/\n\n• Heer, J., Bostock, M., and Ogievetsky, V. 2010. A tour through the visualization zoo. Commun. ACM 53, 6 (Jun.\n   2010), 59-67 http://doi.acm.org/10.1145/1743546.1743567\n\n• Draper, G. M., Livnat, Y., and Riesenfeld, R. F. 2009. A Survey of Radial Methods for Information Visualization. IEEE\n   Transactions on Visualization and Computer Graphics 15, 5 (Sep. 2009), 759-776\n   http://www.computer.org/portal/web/csdl/doi/10.1109/TVCG.2009.23\n\n• Herman et al. Graph Visualization and Navigation in Information Visualization: A Survey. IEEE Transactions on\n   Visualization and Computer Graphics 6, 1 (Jan. 2000), 24-43\n   http://www.computer.org/portal/web/csdl",
+      "img": "slides/08-004.jpg"
+    },
+    {
+      "id": "08-005",
+      "lecture": 8,
+      "page": 5,
+      "title": "Graphs and Networks in Practice",
+      "group": "Graph foundations and tasks",
+      "text": "Graphs and Networks\n• Connections in the real world\n  - Flight network\n  - Professional colleagues\n  - Electrical system\n  - Road system …\n\n\n\n                        Air Rarotonga, the Airline of the Cook Islands",
+      "img": "slides/08-005.jpg"
+    },
+    {
+      "id": "08-006",
+      "lecture": 8,
+      "page": 6,
+      "title": "What Is a Graph?",
+      "group": "Graph foundations and tasks",
+      "text": "What is a Graph?\n• Vertices (nodes)\n  connected by\n\n• Edges (links)\n\n                      1   2   3                                    1\n                                     Adjacency list\n                  1   0   1   0\n                                       1: 2\n                  2   1   0   1\n                                       2: 1, 3             2             3\n                  3   0   1   0\n                                       3: 2\n                                                      Drawing: Node-link diagram\n                  Adjacency matrix",
+      "img": "slides/08-006.jpg"
+    },
+    {
+      "id": "08-007",
+      "lecture": 8,
+      "page": 7,
+      "title": "Two Basic Visualization Techniques",
+      "group": "Graph foundations and tasks",
+      "text": "Two Basic Visualization Techniques\n\n\n\n\n                                Adjaceny Diagrams\n                                Area Marks",
+      "img": "slides/08-007.jpg"
+    },
+    {
+      "id": "08-008",
+      "lecture": 8,
+      "page": 8,
+      "title": "Graph Topologies",
+      "group": "Graph foundations and tasks",
+      "text": "Graph Topologies\n\n\n\n\n                                                                                                  https://ars.els-cdn.com/content/image/3-s2.0-B9780128236987000096-f01-20-9780128236987.jpg\n (A) Path graph with 6 nodes; (B) Cycle (ring) graph with 6 nodes; (C) Star graph with 6 nodes;\n (D) Complete graph with 6 nodes; (E) Complete bipartite graph with 3 + 3 nodes;\n (F) Two-dimensional grid graph with 4 × 7 nodes; (G) Petersen graph.",
+      "img": "slides/08-008.jpg"
+    },
+    {
+      "id": "08-009",
+      "lecture": 8,
+      "page": 9,
+      "title": "Topology-Based and Attribute-Based Tasks",
+      "group": "Graph foundations and tasks",
+      "text": "Tasks: topology-based and attribute-based\n• topology based tasks\n  - find paths\n  - find (topological) neighbors\n  - compare centrality/importance measures\n  - identify clusters / communities / patterns\n\n• attribute based tasks (similar to table data)\n  - find distributions, ...\n\n• combination tasks, incorporating both\n  - example: find friends-of-friends who like cats\n        ➢topology: find all adjacent nodes of given node\n        ➢attributes: check if has-pet (node attribute) == cat\n                                                                T. Munzner",
+      "img": "slides/08-009.jpg"
+    },
+    {
+      "id": "08-010",
+      "lecture": 8,
+      "page": 10,
+      "title": "Criteria for Good Node-Link Layouts",
+      "group": "Network layouts and matrices",
+      "text": "Criteria for good node-link layouts\n• minimize\n - edge crossings, node overlaps\n - distances between topological neighbor nodes\n - total drawing area\n - edge bends\n\n• maximize\n - angular distance between different edges\n - aspect ratio disparities\n\n• emphasize symmetry\n - similar graph structures should look similar in layout",
+      "img": "slides/08-010.jpg"
+    },
+    {
+      "id": "08-011",
+      "lecture": 8,
+      "page": 11,
+      "title": "Conflicting Layout Criteria",
+      "group": "Network layouts and matrices",
+      "text": "Conflicting Criteria",
+      "img": "slides/08-011.jpg"
+    },
+    {
+      "id": "08-012",
+      "lecture": 8,
+      "page": 12,
+      "title": "Force-Directed Layout",
+      "group": "Network layouts and matrices",
+      "text": "Force-Directed Layout\n• Graph as a physical system\n• Nodes are charged particles\n   >> repel each other\n\n• Links are dampened springs\n   >> pull related nodes together\n\n• (Approximate) physical simulation for computing\n   node positions.\n\n• Interactivity allows to direct the layout and move\n                                                                The network of character co-occurrence in the chapters of Victor\n   nodes around to disambiguate links (multiple                 Hugo’s classic novel, Les Misérables.\n                                                                Node colors depict cluster memberships computed by a\n   links on top of each other)                                  community-detection algorithm.\n                                                                Interactive Demo\n• Mike Bostock: http://vimeo.com/29458354                       http://homes.cs.washington.edu/~jheer/files/zoo/ex/networks/force.html\n\n                                    [Efficient and high quality force-directed graph drawing. Hu. The Mathematica Journal 10:37–71, 2005.]",
+      "img": "slides/08-012.jpg"
+    },
+    {
+      "id": "08-013",
+      "lecture": 8,
+      "page": 13,
+      "title": "Force-Directed Encoding and Scalability",
+      "group": "Network layouts and matrices",
+      "text": "Force-Directed Layout\n• Visual encoding\n  - Link: line marks, node: point marks\n• Considerations\n  - Spatial position: no meaning directly encoded\n       ➢Available to minimize crossings and clumping\n  - Proximity semantics?\n       ➢Sometimes meaningful\n       ➢Sometimes arbitrary, artifact of layout algorithm\n       ➢Perceptual conflict: long edges more visually salient than short\n• Tasks\n  - Explore topology; locate paths, clusters\n• Scalability                                                              http://mbostock.github.com/d3/ex/force.html\n  - Node/edge density E < 4N\n  - Nodes, edges: 1K-10K\n  - Hairball problem eventually hits",
+      "img": "slides/08-013.jpg"
+    },
+    {
+      "id": "08-014",
+      "lecture": 8,
+      "page": 14,
+      "title": "Ball of Strings",
+      "group": "Network layouts and matrices",
+      "text": "Ball of strings\n\n\n\n\nhttp://www.mpi-fg-koeln.mpg.de/~lk/netvis/trade/WorldTrade.html\n                                                                             1981",
+      "img": "slides/08-014.jpg"
+    },
+    {
+      "id": "08-015",
+      "lecture": 8,
+      "page": 15,
+      "title": "World Trade Network in 1992",
+      "group": "Network layouts and matrices",
+      "text": "1992",
+      "img": "slides/08-015.jpg"
+    },
+    {
+      "id": "08-016",
+      "lecture": 8,
+      "page": 16,
+      "title": "Arc Diagrams",
+      "group": "Network layouts and matrices",
+      "text": "Arc Diagrams\n\n\n\n\n                                                                                                                                  http://homes.cs.washington.edu/~jheer//files/zoo/ex/networks/arc.html\n• One-dimensional layout of nodes →Circular arcs represent links\n• Weighted graph: arc thickness related to number or length of co-occurences\n• Seriation: sorting nodes to reveal cluster structure (http://www.docdatabase.net/more-review-seriation-and-matrix-reordering-\n       methods-an--1341765.html)\n   -     Good ordering of nodes allows to identify cliques and bridges\n• Node attributes displayed alongside nodes",
+      "img": "slides/08-016.jpg"
+    },
+    {
+      "id": "08-017",
+      "lecture": 8,
+      "page": 17,
+      "title": "Adjacency Matrix",
+      "group": "Network layouts and matrices",
+      "text": "Adjacency Matrix\n• Derived data: table from network\n  - Keys: categorical attributes: all node pairs\n  - Value: 1 quantitative attribute\n       ➢Weighted edge between nodes\n\n• Visual encoding                                    [NodeTrix: a Hybrid Visualization of Social Networks. Henry, Fekete,\n                                                     and McGuffin. IEEE TVCG (Proc. InfoVis) 13(6):1302-1309, 2007.]\n\n  - Cell shows presence/absence of edge\n  - Color encodes other attribute\n\n• Scalability\n  - 1K nodes, 1M edges\n\n\n                                                   [Points of view: Networks. Gehlenborg and Wong. Nature Methods 9:115.]",
+      "img": "slides/08-017.jpg"
+    },
+    {
+      "id": "08-018",
+      "lecture": 8,
+      "page": 18,
+      "title": "Matrix Examples",
+      "group": "Network layouts and matrices",
+      "text": "Examples",
+      "img": "slides/08-018.jpg"
+    },
+    {
+      "id": "08-019",
+      "lecture": 8,
+      "page": 19,
+      "title": "Ordering an Adjacency Matrix",
+      "group": "Network layouts and matrices",
+      "text": "Adjacency Matrix\n• Links shown by point marks /\n  area marks\n• Links inside a cluster\n  have the same color\n• Seriation: Ordering of nodes\n  important\n• Shows clusters and bridges\n• Interactive grouping and\n  reordering for exploration of\n  network structure\n\n\n\n          http://bost.ocks.org/mike/miserables/",
+      "img": "slides/08-019.jpg"
+    },
+    {
+      "id": "08-020",
+      "lecture": 8,
+      "page": 20,
+      "title": "Sorting Matters",
+      "group": "Network layouts and matrices",
+      "text": "Sorting Matters!\n\n\n\n\n                  Sorted by name                                     Sorted by cluster\nVisualization of character co-occurrences in Victor Hugo’s novel Les Misérables. Each colored cell represents\ntwo characters that appeared in the same chapter; darker cells indicate characters that co-occurred more\nfrequently. http://bost.ocks.org/mike/miserables/",
+      "img": "slides/08-020.jpg"
+    },
+    {
+      "id": "08-021",
+      "lecture": 8,
+      "page": 21,
+      "title": "Graph Visualization Pros and Cons",
+      "group": "Network layouts and matrices",
+      "text": "Pro+Cons",
+      "img": "slides/08-021.jpg"
+    },
+    {
+      "id": "08-022",
+      "lecture": 8,
+      "page": 22,
+      "title": "Compound Graphs",
+      "group": "Compound graphs and edge bundling",
+      "text": "Compound Graphs\n• Graphs consisting of two or more separate types of relationships, e.g. a hierarchical\n  component and additional adjacency relations\n  - Software package (hierarchy) – dependencies of classes among each other (adjacency\n    relations)\n  - Software package (hierarchy) – Call graph (adjacency relations)\n  - Email communication in a hierarchical organization\n  - Structure of a document (hierarchy) and forward/backward references and citations\n    (adjacency relations)",
+      "img": "slides/08-022.jpg"
+    },
+    {
+      "id": "08-023",
+      "lecture": 8,
+      "page": 23,
+      "title": "Hierarchy and Adjacency Edges",
+      "group": "Compound graphs and edge bundling",
+      "text": "Hierarchy + Adjacency Edges\n\n\n\n\n(a) Rooted tree, (b) radial tree (c) balloon tree and (d) treemap",
+      "img": "slides/08-023.jpg"
+    },
+    {
+      "id": "08-024",
+      "lecture": 8,
+      "page": 24,
+      "title": "Call Graph over a Source Tree",
+      "group": "Compound graphs and edge bundling",
+      "text": "Hierarchy + Adjacency Edges\n\n\n\n\n• A call graph visualized on top of the associated source code tree using (left) color-coded directed straight\n   edges and (right) curved link edges (caller = green, callee = red).",
+      "img": "slides/08-024.jpg"
+    },
+    {
+      "id": "08-025",
+      "lecture": 8,
+      "page": 25,
+      "title": "Hierarchical Edge Bundles",
+      "group": "Compound graphs and edge bundling",
+      "text": "Hierarchical Edge Bundles\n   Visualization of Adjacency Relations in\n   Hierarchical Data\n\n\n\n\nHolten, D., \"Hierarchical Edge Bundles: Visualization of Adjacency Relations in Hierarchical Data,\"\nVisualization and Computer Graphics, IEEE Transactions on , vol.12, no.5, pp.741,748, Sept.-Oct. 2006",
+      "img": "slides/08-025.jpg"
+    },
+    {
+      "id": "08-026",
+      "lecture": 8,
+      "page": 26,
+      "title": "Generating Hierarchical Edge Bundles",
+      "group": "Compound graphs and edge bundling",
+      "text": "Generating Hierarchical Edge Bundles\n\n\n\n\n       radial tree\n\n\n\n\n• Central idea: the path along the hierarchy between two nodes having an adjacency\n  relation is used as the control polygon of a spline curve",
+      "img": "slides/08-026.jpg"
+    },
+    {
+      "id": "08-027",
+      "lecture": 8,
+      "page": 27,
+      "title": "Spline Curves and Ambiguous Bundles",
+      "group": "Compound graphs and edge bundling",
+      "text": "Controlling the Shape of the Spline Curves\n• Ambiguity: The bundle in (a) might contain each edge depicted in (b). The\n  visualization in (e) clearly shows that which edges exist",
+      "img": "slides/08-027.jpg"
+    },
+    {
+      "id": "08-028",
+      "lecture": 8,
+      "page": 28,
+      "title": "Controlling the Spline Curves",
+      "group": "Compound graphs and edge bundling",
+      "text": "Controlling the Shape of the Spline Curves\n• (c) shows how different values\n   of  (red = 1, green = 2/3 , and\n   blue = 1/3 ) can be used to alter\n   the shape of the control polygon\n\n\n\n\n   The value of (1-) draws the control\n   points towards a straight-line connection between the\n   start-vertex P0 and end vertex PN-1 of the adjacency\n                                                           P0   PN-1\n   relation\n\n• (d) shows the change of the corresponding spline\n   curves.",
+      "img": "slides/08-028.jpg"
+    },
+    {
+      "id": "08-029",
+      "lecture": 8,
+      "page": 29,
+      "title": "Adjusting Bundling Strength",
+      "group": "Compound graphs and edge bundling",
+      "text": "Controlling the Shape of the Spline Curves\n\n\n\n\n• (e) a fairly high bundling strength ( = 0.8) can be chosen to to\n  resolve the ambiguity",
+      "img": "slides/08-029.jpg"
+    },
+    {
+      "id": "08-030",
+      "lecture": 8,
+      "page": 30,
+      "title": "Constructing the Radial Layout",
+      "group": "Compound graphs and edge bundling",
+      "text": "Constructing the Radial Layout\n\n\n\n\n• (left) A radial tree layout is used for the inner circle and subsequently mirrored to the outside.\n• (right) The inner layout is hidden and its structure is used to create the curved adjacency edges. An\n   icicle plot based on the mirrored layout is used to show the hierarchy.",
+      "img": "slides/08-030.jpg"
+    },
+    {
+      "id": "08-031",
+      "lecture": 8,
+      "page": 31,
+      "title": "Bundling Strength",
+      "group": "Compound graphs and edge bundling",
+      "text": "Bundling Strength\n\n\n\n\n• Bundling strength provides a trade-off between low-level and high-level views of the adjacency\n      relations.\n  -     low values mainly provide low-level, node-to-node connectivity information\n  -     high values provide high-level information as well by implicit visualization of adjacency edges between parent nodes that are\n        the result of explicit adjacency edges between their respective child nodes.",
+      "img": "slides/08-031.jpg"
+    },
+    {
+      "id": "08-032",
+      "lecture": 8,
+      "page": 32,
+      "title": "Hierarchical Edge Bundling Example",
+      "group": "Compound graphs and edge bundling",
+      "text": "[Hierarchical Edge Bundles: Visualization of Adjacency Relations in Hierarchical Data. Danny Holten. TVCG 12(5):741-748 2006]",
+      "img": "slides/08-032.jpg"
+    },
+    {
+      "id": "08-033",
+      "lecture": 8,
+      "page": 33,
+      "title": "Interaction: Trace Connections",
+      "group": "Compound graphs and edge bundling",
+      "text": "Interaction:\n  Trace Connections\n\n\n\n\nhttp://mbostock.github.com/d3/talk/20111116/bundle.html\n\n• Dependencies in a software package\n  http://bl.ocks.org/mbostock/1044242",
+      "img": "slides/08-033.jpg"
+    },
+    {
+      "id": "08-034",
+      "lecture": 8,
+      "page": 34,
+      "title": "Bundling Observations",
+      "group": "Compound graphs and edge bundling",
+      "text": "Observations\n• Software system and its associated call graph.\n• Bundling strength  = 0.85\n• Bundling\n  -   reduces visual clutter,\n  -   makes it easier to perceive the actual connections\n  -   sparsely connected systems can be seen\n      more clearly (encircled regions).\n\n• Interaction necessary to reveal detailed relationships",
+      "img": "slides/08-034.jpg"
+    },
+    {
+      "id": "08-035",
+      "lecture": 8,
+      "page": 35,
+      "title": "Augmented and Embedded Graphs",
+      "group": "Flow networks and Sankey diagrams",
+      "text": "Augmented and Embedded Graphs\nhttps://i.natgeofe.com/n/f4085fbe-b434-4bfc-8820-21b1611b14dd/02_map_post_minard_napolean.jpg?w=1436&h=1244",
+      "img": "slides/08-035.jpg"
+    },
+    {
+      "id": "08-036",
+      "lecture": 8,
+      "page": 36,
+      "title": "Edge Drawing Strategies",
+      "group": "Flow networks and Sankey diagrams",
+      "text": "Edge Drawing Strategies\n          116\n                      Label\n\n                      Thickness\n\n                      Color\n\n                116\n\n\n\n                          Directed\n                29\n\n                        Half/half",
+      "img": "slides/08-036.jpg"
+    },
+    {
+      "id": "08-037",
+      "lecture": 8,
+      "page": 37,
+      "title": "NSFNET Backbone Traffic",
+      "group": "Flow networks and Sankey diagrams",
+      "text": "Inbound traffic measured in billions of bytes on the NSFNET T1 backbone for September 1991",
+      "img": "slides/08-037.jpg"
+    },
+    {
+      "id": "08-038",
+      "lecture": 8,
+      "page": 38,
+      "title": "Sankey Diagrams",
+      "group": "Flow networks and Sankey diagrams",
+      "text": "Sankey Diagrams\n\n\n\n\n    Static visualization of   Dynamic visualization of\n    dynamic processes         dynamic processes?",
+      "img": "slides/08-038.jpg"
+    },
+    {
+      "id": "08-039",
+      "lecture": 8,
+      "page": 39,
+      "title": "Sankey Flow Encoding",
+      "group": "Flow networks and Sankey diagrams",
+      "text": "Sankey Diagrams\n• Special kind of graph\n  - Weighted\n  - Directed\n  - Width encodes weight\n  - Color encodes type\n  - Mostly acyclic\n\n• Quantitative information\n   about flows\n  - Amount\n  - Relationships\n  - Transformation",
+      "img": "slides/08-039.jpg"
+    },
+    {
+      "id": "08-040",
+      "lecture": 8,
+      "page": 40,
+      "title": "SankeyVis Video",
+      "group": "Flow networks and Sankey diagrams",
+      "text": "SankeyVis Video",
+      "img": "slides/08-040.jpg"
+    },
+    {
+      "id": "08-041",
+      "lecture": 8,
+      "page": 41,
+      "title": "Edge Drawing",
+      "group": "Flow networks and Sankey diagrams",
+      "text": "Experience: Edge Drawing\n\n\n\n\n   © 2003 Mansfield",
+      "img": "slides/08-041.jpg"
+    },
+    {
+      "id": "08-042",
+      "lecture": 8,
+      "page": 42,
+      "title": "Edge Drawing Order",
+      "group": "Flow networks and Sankey diagrams",
+      "text": "Experience: Edge Drawing Order\n\n\n                                 •\n\n\n\n\n                                 •   Thick edges are drawn on top\n                                     of thin edges\n\n\n\n                                 •   Overall Drawing Order\n                                     (Back to front)\n                                     •   Thick loss edges\n                                     •   Thin loss edges\n                                     •   Thin edges\n                                     •   Thick edges",
+      "img": "slides/08-042.jpg"
+    },
+    {
+      "id": "08-043",
+      "lecture": 8,
+      "page": 43,
+      "title": "Vertical–Horizontal Illusion",
+      "group": "Flow networks and Sankey diagrams",
+      "text": "Experience: Vertical horizontal illusion",
+      "img": "slides/08-043.jpg"
+    },
+    {
+      "id": "08-044",
+      "lecture": 8,
+      "page": 44,
+      "title": "Further Reading",
+      "group": "Flow networks and Sankey diagrams",
+      "text": "Further reading\n• Visualization Analysis and Design. Munzner. AK Peters / CRC Press, Oct 2014.\n  - Chap 9: Arrange Networks and Trees\n\n• Visual Analysis of Large Graphs: State-of-the-Art and Future Research Challenges. von Landesberger\n   et al. Computer Graphics Forum 30:6 (2011), 1719–1749.\n\n• Simple Algorithms for Network Visualization: A Tutorial. McGuffin. Tsinghua Science and Technology\n   (Special Issue on Visualization and Computer Graphics) 17:4 (2012), 383–398.\n• Drawing on Physical Analogies. Brandes. In Drawing Graphs: Methods and Models, LNCS Tutorial,\n   2025, edited by M. Kaufmann and D. Wagner, LNCS Tutorial, 2025, pp. 71–86. Springer-Verlag, 2001.\n• Treevis.net: A Tree Visualization Reference. Schulz. IEEE Computer Graphics and Applications 31:6\n   (2011), 11–15. http://www.treevis.net\n\n• Perceptual Guidelines for Creating Rectangular Treemaps. Kong, Heer, and Agrawala. IEEE Trans.\n   Visualization and Computer Graphics (Proc. InfoVis) 16:6 (2010), 990–998.",
+      "img": "slides/08-044.jpg"
+    },
+    {
+      "id": "08-045",
+      "lecture": 8,
+      "page": 45,
+      "title": "End",
+      "group": "Flow networks and Sankey diagrams",
+      "text": "End",
+      "img": "slides/08-045.jpg"
+    },
+    {
       "id": "09-001",
       "lecture": 9,
       "page": 1,
@@ -7657,6 +8062,344 @@
       ]
     },
     {
+      "id": "iv-08-001",
+      "lecture": 8,
+      "group": "Graph foundations and tasks",
+      "term": "Graph",
+      "definition": "A collection of nodes and the edges that connect them.",
+      "explanation": "A graph models relationships between entities. Two drawings can show the same graph with completely different node positions. The graph structure is the set of connections, while the drawing is a choice about how to display them.",
+      "example": "Airports can be nodes and direct flights can be edges.",
+      "pages": [
+        5,
+        6
+      ]
+    },
+    {
+      "id": "iv-08-002",
+      "lecture": 8,
+      "group": "Graph foundations and tasks",
+      "term": "Vertex / node",
+      "definition": "An entity in a graph.",
+      "explanation": "A vertex can have its own attributes, such as a label or category. In a node-link drawing it is often represented by a point mark, with its size or color encoding an attribute.",
+      "example": "A hospital in a patient-referral network is a node.",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "iv-08-003",
+      "lecture": 8,
+      "group": "Graph foundations and tasks",
+      "term": "Edge / link",
+      "definition": "A connection between two graph nodes.",
+      "explanation": "An edge can be directed, undirected or weighted, depending on what the relationship means. A line in a node-link drawing shows the connected pair. Its arrowhead or width can communicate additional properties.",
+      "example": "An edge from airport A to airport B can represent a direct flight from A to B.",
+      "pages": [
+        6,
+        36
+      ]
+    },
+    {
+      "id": "iv-08-004",
+      "lecture": 8,
+      "group": "Graph foundations and tasks",
+      "term": "Adjacency list",
+      "definition": "A representation that lists the neighbors of each node.",
+      "explanation": "An adjacency list stores connections by node. In an undirected graph an edge appears in both endpoints’ lists. Unlike a full matrix, the representation does not need a slot for every possible pair.",
+      "example": "If A connects to B and C, the list entry for A is B, C.",
+      "pages": [
+        6
+      ]
+    },
+    {
+      "id": "iv-08-005",
+      "lecture": 8,
+      "group": "Graph foundations and tasks",
+      "term": "Graph topology",
+      "definition": "The structure formed by a graph’s connections.",
+      "explanation": "Topology describes how nodes are connected, regardless of where they are drawn. A path has two endpoints, a cycle closes into a loop, and a star connects peripheral nodes to one central hub.",
+      "example": "Moving the hub to the corner changes a star drawing, but it does not change the star’s topology.",
+      "pages": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "iv-08-006",
+      "lecture": 8,
+      "group": "Graph foundations and tasks",
+      "term": "Path and topological neighbor",
+      "definition": "A path follows consecutive edges. A topological neighbor is a node one edge away.",
+      "explanation": "Paths show how one entity can reach another through intermediate nodes. Visual proximity alone does not make two nodes neighbors. The edge data determines adjacency.",
+      "example": "If A connects to B and B connects to C, A–B–C is a path. B is a neighbor of A.",
+      "pages": [
+        8,
+        9
+      ]
+    },
+    {
+      "id": "iv-08-007",
+      "lecture": 8,
+      "group": "Graph foundations and tasks",
+      "term": "Complete and complete bipartite graphs",
+      "definition": "A complete graph connects every pair. A complete bipartite graph connects every pair across two groups.",
+      "explanation": "In a bipartite graph, edges only run between the two groups. It is complete when every node in one group connects to every node in the other group.",
+      "example": "If each of three students is enrolled in each of two courses, the student–course graph is complete bipartite.",
+      "pages": [
+        8
+      ]
+    },
+    {
+      "id": "iv-08-008",
+      "lecture": 8,
+      "group": "Graph foundations and tasks",
+      "term": "Topology-based and attribute-based tasks",
+      "definition": "Topology tasks inspect relationships. Attribute tasks inspect values attached to nodes or edges.",
+      "explanation": "Finding paths, neighbors or communities uses topology. Inspecting the distribution of node sizes uses an attribute. You can combine the two by first following links and then filtering the resulting nodes by an attribute.",
+      "example": "Find friends of friends, then keep the people whose profile says they have a cat.",
+      "pages": [
+        9
+      ]
+    },
+    {
+      "id": "iv-08-009",
+      "lecture": 8,
+      "group": "Network layouts and matrices",
+      "term": "Node-link diagram",
+      "definition": "A graph drawing that represents nodes by points or symbols and edges by lines.",
+      "explanation": "Explicit connections make neighbors and paths easy to trace when the drawing is readable. Dense networks can make lines overlap and obscure the endpoints.",
+      "example": "A small transport map can connect stations with lines to show legal routes.",
+      "pages": [
+        6,
+        7,
+        10
+      ]
+    },
+    {
+      "id": "iv-08-010",
+      "lecture": 8,
+      "group": "Network layouts and matrices",
+      "term": "Node-link layout criteria",
+      "definition": "Design goals that make a graph drawing easier to read.",
+      "explanation": "Reduce edge crossings, node overlaps and bends. Give edges enough angular separation to tell them apart and keep connected nodes reasonably close when possible. A compact drawing can conflict with these goals.",
+      "example": "Giving a busy hub more space can make its spokes easier to distinguish at the cost of a larger drawing.",
+      "pages": [
+        10,
+        11
+      ]
+    },
+    {
+      "id": "iv-08-011",
+      "lecture": 8,
+      "group": "Network layouts and matrices",
+      "term": "Force-directed layout",
+      "definition": "A layout that simulates repelling nodes and attracting links.",
+      "explanation": "Links pull related nodes together like springs and nodes repel each other. The positions come from the simulation. Clusters can be visible, but distance does not automatically encode a measured data attribute.",
+      "example": "Two nodes from the same collaboration group may land near one another. Check the edges before concluding they are directly connected.",
+      "pages": [
+        12,
+        13
+      ]
+    },
+    {
+      "id": "iv-08-012",
+      "lecture": 8,
+      "group": "Network layouts and matrices",
+      "term": "Hairball problem",
+      "definition": "Visual clutter that makes a dense node-link view difficult to interpret.",
+      "explanation": "As more edges cross or overlap, individual routes and connections become hard to distinguish. Filtering, bundling or changing to a matrix view can help, depending on the task.",
+      "example": "Drawing every message between employees in a large organization can obscure the communication groups.",
+      "pages": [
+        13,
+        14
+      ]
+    },
+    {
+      "id": "iv-08-013",
+      "lecture": 8,
+      "group": "Network layouts and matrices",
+      "term": "Arc diagram",
+      "definition": "A graph layout with nodes along a line and arcs showing edges.",
+      "explanation": "A meaningful order can bring related nodes together and make groups or bridges easier to see. Arc width can encode an edge weight when that is part of the task.",
+      "example": "Sort characters by community and draw arcs between characters mentioned in the same chapter.",
+      "pages": [
+        16
+      ]
+    },
+    {
+      "id": "iv-08-014",
+      "lecture": 8,
+      "group": "Network layouts and matrices",
+      "term": "Adjacency matrix",
+      "definition": "A grid whose rows and columns correspond to graph nodes.",
+      "explanation": "Each cell encodes an edge between the row and column nodes. A weighted matrix can encode strength or frequency with color. Ordering matters because group structure appears in arrangements of cells.",
+      "example": "A dark cell at Ana’s row and Bo’s column can mean they published together frequently.",
+      "pages": [
+        17,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "iv-08-015",
+      "lecture": 8,
+      "group": "Network layouts and matrices",
+      "term": "Seriation",
+      "definition": "Reordering nodes or rows and columns to reveal network structure.",
+      "explanation": "The underlying connections stay the same. In a matrix, putting members of the same group next to one another can create blocks along the diagonal. In an arc diagram, ordering changes which arcs appear short or long.",
+      "example": "Sort a co-authorship matrix by community to reveal clusters that an alphabetical order can hide.",
+      "pages": [
+        16,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "iv-08-016",
+      "lecture": 8,
+      "group": "Network layouts and matrices",
+      "term": "Communities and bridges",
+      "definition": "Communities are groups with many internal edges. Bridge connections link groups or connect otherwise separated parts of a graph.",
+      "explanation": "An ordered adjacency matrix can show dense internal blocks and sparse connections between blocks. A node-link or well-ordered arc view can make the connecting links easy to trace.",
+      "example": "Two project teams may communicate mostly internally, with a handful of links connecting the teams.",
+      "pages": [
+        9,
+        16,
+        19,
+        20
+      ]
+    },
+    {
+      "id": "iv-08-017",
+      "lecture": 8,
+      "group": "Compound graphs and edge bundling",
+      "term": "Compound graph",
+      "definition": "A graph that combines two or more kinds of relationships.",
+      "explanation": "One relation may define a hierarchy while another adds general links between nodes. Showing both helps users see connections within or across the hierarchy.",
+      "example": "A software package contains classes in a hierarchy, while calls between classes form additional edges.",
+      "pages": [
+        22,
+        23,
+        24
+      ]
+    },
+    {
+      "id": "iv-08-018",
+      "lecture": 8,
+      "group": "Compound graphs and edge bundling",
+      "term": "Hierarchical edge bundling",
+      "definition": "A technique that curves adjacency edges along their endpoints’ shared hierarchy.",
+      "explanation": "The hierarchy path supplies control points for the curve. Edges using similar parts of the hierarchy group into bundles. This can make between-group patterns visible without drawing every line separately.",
+      "example": "Calls between classes in two packages can form a shared bundle between those packages.",
+      "pages": [
+        25,
+        26
+      ]
+    },
+    {
+      "id": "iv-08-019",
+      "lecture": 8,
+      "group": "Compound graphs and edge bundling",
+      "term": "Bundling strength",
+      "definition": "The parameter controlling how closely edge curves follow their hierarchy.",
+      "explanation": "Low strength keeps curves closer to direct endpoint connections. High strength more strongly emphasizes the hierarchical route and can show connections between groups. Shared bundles can also make individual edges harder to distinguish.",
+      "example": "Increase bundling strength to study communication between departments, then inspect individual links when you need to trace a person’s messages.",
+      "pages": [
+        27,
+        28,
+        29,
+        31
+      ]
+    },
+    {
+      "id": "iv-08-020",
+      "lecture": 8,
+      "group": "Compound graphs and edge bundling",
+      "term": "Radial hierarchy layout for bundles",
+      "definition": "A circular arrangement that uses an inner hierarchy to guide link curves.",
+      "explanation": "The inner radial tree determines the adjacency curves. The display can hide that tree and use a mirrored outer layout to show the hierarchy, leaving the center open for links.",
+      "example": "A package ring can identify groups along the perimeter while curved calls connect classes through the center.",
+      "pages": [
+        30
+      ]
+    },
+    {
+      "id": "iv-08-021",
+      "lecture": 8,
+      "group": "Compound graphs and edge bundling",
+      "term": "Tracing a bundled edge",
+      "definition": "Following an individual connection within a group of similar curves.",
+      "explanation": "Bundling supports an overview, but several connections can share a route. Interactive highlighting makes it easier to follow a chosen edge or a node’s incoming and outgoing links.",
+      "example": "Hover over a class to highlight only the calls that enter or leave it.",
+      "pages": [
+        33,
+        34
+      ]
+    },
+    {
+      "id": "iv-08-022",
+      "lecture": 8,
+      "group": "Flow networks and Sankey diagrams",
+      "term": "Embedded graph",
+      "definition": "A network drawn in a meaningful spatial frame, such as a map.",
+      "explanation": "A map can give node positions geographic meaning and place connections in context. This changes what viewers can infer from distance or location compared with a topology-driven layout.",
+      "example": "A traffic backbone over a map shows where the connected cities are.",
+      "pages": [
+        35,
+        37
+      ]
+    },
+    {
+      "id": "iv-08-023",
+      "lecture": 8,
+      "group": "Flow networks and Sankey diagrams",
+      "term": "Edge encoding strategies",
+      "definition": "Using visual properties of links to show values, categories or direction.",
+      "explanation": "A label can give an exact edge value. Thickness can show magnitude, color can distinguish edge categories, and directional marks can show which endpoint is the source.",
+      "example": "A thick arrow from A to B can show a large amount moving from A toward B.",
+      "pages": [
+        36
+      ]
+    },
+    {
+      "id": "iv-08-024",
+      "lecture": 8,
+      "group": "Flow networks and Sankey diagrams",
+      "term": "Sankey diagram",
+      "definition": "A directed flow diagram where band width represents the amount flowing along each edge.",
+      "explanation": "The bands let viewers compare amounts, trace paths through a process and see where a flow branches or merges. Color can distinguish flow types when the legend makes the mapping clear.",
+      "example": "A band carrying 60 units should be twice as wide as one carrying 30 units when they share the same scale.",
+      "pages": [
+        38,
+        39
+      ]
+    },
+    {
+      "id": "iv-08-025",
+      "lecture": 8,
+      "group": "Flow networks and Sankey diagrams",
+      "term": "Edge overlap and drawing order",
+      "definition": "The order in which the visualization draws overlapping bands.",
+      "explanation": "When flow bands cross, the band on top can obscure the one behind it. Drawing order changes what is visible at crossings, so use clear styling and make complex paths easy to trace.",
+      "example": "In a dense flow chart, a wide band drawn over a thin band can hide part of the smaller route.",
+      "pages": [
+        41,
+        42
+      ]
+    },
+    {
+      "id": "iv-08-026",
+      "lecture": 8,
+      "group": "Flow networks and Sankey diagrams",
+      "term": "Vertical–horizontal illusion in flow widths",
+      "definition": "An orientation-related bias when people compare visual extents.",
+      "explanation": "Equal widths can appear different when the bands are oriented differently. Viewers may also compare the apparent extent in the wrong direction. Read each band’s thickness across the flow and use labels when precise values matter.",
+      "example": "Two equally wide Sankey bands can look unequal when one turns and the other stays horizontal.",
+      "pages": [
+        43
+      ]
+    },
+    {
       "id": "iv-09-001",
       "lecture": 9,
       "group": "Time-oriented data and index charts",
@@ -8627,7 +9370,7 @@
     "05 · Parallel Coordinates",
     "06 · Sets",
     "07 · Trees",
-    "08 · Graphs (not yet uploaded)",
+    "08 · Graphs and Networks",
     "09 · Time Series",
     "10 · Glyphs"
   ],
@@ -9323,6 +10066,87 @@
         "07-042",
         "07-043",
         "07-044"
+      ]
+    },
+    {
+      "id": "8-1",
+      "lecture": 8,
+      "title": "Graph foundations and tasks",
+      "start": 1,
+      "end": 9,
+      "slides": [
+        "08-001",
+        "08-002",
+        "08-003",
+        "08-004",
+        "08-005",
+        "08-006",
+        "08-007",
+        "08-008",
+        "08-009"
+      ]
+    },
+    {
+      "id": "8-10",
+      "lecture": 8,
+      "title": "Network layouts and matrices",
+      "start": 10,
+      "end": 21,
+      "slides": [
+        "08-010",
+        "08-011",
+        "08-012",
+        "08-013",
+        "08-014",
+        "08-015",
+        "08-016",
+        "08-017",
+        "08-018",
+        "08-019",
+        "08-020",
+        "08-021"
+      ]
+    },
+    {
+      "id": "8-22",
+      "lecture": 8,
+      "title": "Compound graphs and edge bundling",
+      "start": 22,
+      "end": 34,
+      "slides": [
+        "08-022",
+        "08-023",
+        "08-024",
+        "08-025",
+        "08-026",
+        "08-027",
+        "08-028",
+        "08-029",
+        "08-030",
+        "08-031",
+        "08-032",
+        "08-033",
+        "08-034"
+      ]
+    },
+    {
+      "id": "8-35",
+      "lecture": 8,
+      "title": "Flow networks and Sankey diagrams",
+      "start": 35,
+      "end": 45,
+      "slides": [
+        "08-035",
+        "08-036",
+        "08-037",
+        "08-038",
+        "08-039",
+        "08-040",
+        "08-041",
+        "08-042",
+        "08-043",
+        "08-044",
+        "08-045"
       ]
     },
     {
