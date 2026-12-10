@@ -340,22 +340,82 @@ function diagramStudyEntries() {
 
 function showDiagramTasks() {
  const entries = diagramStudyEntries();
- sc.innerHTML = `<h1>State four tasks</h1><p class="lead">Practise the exam prompt “State four tasks this diagram supports.” Try naming four things you could do with the diagram, then check the examples.</p><div class="controls"><input id="diagramTaskSearch" type="search" aria-label="Search diagram tasks" placeholder="Search diagrams, charts and maps"><button id="openDiagramGallery" class="btn" type="button">View diagram gallery</button></div><p id="diagramTaskCount" class="small" role="status"></p><div class="diagram-task-grid" id="diagramTaskResults"></div>`;
+ sc.innerHTML = `<h1>State four tasks</h1>
+ <p class="lead">Practise the exam prompt “State four tasks this diagram supports.”</p>
+ <div id="diagramTaskReference">
+  <div class="controls">
+   <button id="startDiagramTaskTest" class="btn primary" type="button">Start random test</button>
+   <input id="diagramTaskSearch" type="search" aria-label="Search diagram tasks" placeholder="Search diagrams, charts and maps">
+   <button id="openDiagramGallery" class="btn" type="button">View diagram gallery</button>
+  </div>
+  <p id="diagramTaskCount" class="small" role="status"></p>
+  <div class="diagram-task-grid" id="diagramTaskResults"></div>
+ </div>
+ <section id="diagramTaskTest" class="card" aria-labelledby="diagramTaskPrompt" hidden>
+  <h2 id="diagramTaskPrompt" tabindex="-1"></h2>
+  <label for="diagramTaskResponse">Recall four things you can do with this diagram. Say them aloud or write them below.</label>
+  <textarea id="diagramTaskResponse" rows="4"></textarea>
+  <div class="row">
+   <button id="showDiagramTaskFacit" class="btn primary" type="button" aria-controls="diagramTaskFacit" aria-expanded="false">Show facit</button>
+   <button id="nextDiagramTask" class="btn" type="button">Next random diagram</button>
+   <button id="backToDiagramTasks" class="btn" type="button">Back to task list</button>
+  </div>
+  <div id="diagramTaskFacit" class="answer" hidden><strong>Four example tasks</strong><ol id="diagramTaskFacitList"></ol></div>
+ </section>`;
  const search = document.getElementById('diagramTaskSearch');
  const count = document.getElementById('diagramTaskCount');
  const results = document.getElementById('diagramTaskResults');
+ const reference = document.getElementById('diagramTaskReference');
+ const test = document.getElementById('diagramTaskTest');
+ const start = document.getElementById('startDiagramTaskTest');
+ const prompt = document.getElementById('diagramTaskPrompt');
+ const response = document.getElementById('diagramTaskResponse');
+ const showFacit = document.getElementById('showDiagramTaskFacit');
+ const facit = document.getElementById('diagramTaskFacit');
+ const facitList = document.getElementById('diagramTaskFacitList');
+ let currentTerm;
+
+ function taskItems(term) {
+  return diagramStudy.get(term.id).tasks.map(task => `<li>${E(task)}</li>`).join('');
+ }
+
+ function toggleFacit(show) {
+  facit.hidden = !show;
+  showFacit.setAttribute('aria-expanded', String(show));
+  showFacit.textContent = show ? 'Hide facit' : 'Show facit';
+ }
+
+ function nextDiagram() {
+  const choices = entries.length > 1 ? entries.filter(([term]) => term !== currentTerm) : entries;
+  [currentTerm] = choices[Math.floor(Math.random() * choices.length)];
+  prompt.textContent = `State four tasks for ${currentTerm.term}`;
+  response.value = '';
+  facitList.innerHTML = taskItems(currentTerm);
+  toggleFacit(false);
+  reference.hidden = true;
+  test.hidden = false;
+  prompt.focus();
+ }
+
  function update() {
   const query = search.value.trim().toLowerCase();
   const matches = entries.filter(terms => terms.some(term => term.term.toLowerCase().includes(query)));
   count.textContent = `${matches.length} of ${entries.length} diagram examples.`;
   results.innerHTML = matches.map(([term, ...aliases]) => {
    const names = [...new Set(aliases.map(alias => alias.term))].filter(name => name !== term.term);
-   const {tasks} = diagramStudy.get(term.id);
-   return `<article class="card"><h3>${E(term.term)}</h3>${names.length ? `<p class="small">${E(names.join(' · '))}</p>` : ''}<ol>${tasks.map(task => `<li>${E(task)}</li>`).join('')}</ol></article>`;
+   return `<article class="card"><h3>${E(term.term)}</h3>${names.length ? `<p class="small">${E(names.join(' · '))}</p>` : ''}<ol>${taskItems(term)}</ol></article>`;
   }).join('') || '<p>No matching diagrams.</p>';
  }
  search.oninput = update;
  document.getElementById('openDiagramGallery').onclick = () => go('diagrams');
+ start.onclick = nextDiagram;
+ document.getElementById('nextDiagramTask').onclick = nextDiagram;
+ showFacit.onclick = () => toggleFacit(facit.hidden);
+ document.getElementById('backToDiagramTasks').onclick = () => {
+  test.hidden = true;
+  reference.hidden = false;
+  start.focus();
+ };
  update();
 }
 
