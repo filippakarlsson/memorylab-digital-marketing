@@ -509,7 +509,7 @@ const diagramQuizImages = {
  "iv-07-013": {"image":"slides/07-021.webp","crop":[29,31,57,64]}
 };
 
-function shuffledDiagramItems(items) {
+function shuffledItems(items) {
  const result = [...items];
  for (let i = result.length - 1; i > 0; i--) {
   const j = Math.floor(Math.random() * (i + 1));
@@ -526,9 +526,9 @@ function startDiagramQuiz() {
  const entries = [...diagramEntries()].map(([example, terms]) => ({
   example, term: terms[0], groups: new Set(terms.map(term => term.group))
  }));
- const questions = shuffledDiagramItems(entries).map(entry => {
+ const questions = shuffledItems(entries).map(entry => {
   const label = diagramQuizLabel(entry.term).toLowerCase();
-  const candidates = shuffledDiagramItems(entries).filter(candidate => {
+  const candidates = shuffledItems(entries).filter(candidate => {
    const other = diagramQuizLabel(candidate.term).toLowerCase();
    return candidate !== entry && !label.includes(other) && !other.includes(label);
   });
@@ -538,7 +538,7 @@ function startDiagramQuiz() {
   const distractors = [...new Set([...related, ...candidates])].slice(0, 3);
   return {
    termId: entry.term.id,
-   optionIds: shuffledDiagramItems([entry, ...distractors]).map(option => option.term.id),
+   optionIds: shuffledItems([entry, ...distractors]).map(option => option.term.id),
    selected: null
   };
  });
@@ -1026,8 +1026,8 @@ function showQuizzes() {
  const seen = new Set([labelKey(answerText(current))]);
  const distractors = [];
  const candidates = [
-  ...course.terms.filter(term => term.lecture === current.lecture),
-  ...course.terms.filter(term => term.lecture !== current.lecture)
+  ...shuffledItems(course.terms.filter(term => term.lecture === current.lecture)),
+  ...shuffledItems(course.terms.filter(term => term.lecture !== current.lecture))
  ];
  for (const term of candidates) {
   if (term.term === current.term || term.definition === current.definition) continue;
@@ -1037,8 +1037,7 @@ function showQuizzes() {
   distractors.push(term);
   if (distractors.length === 3) break;
  }
- const options = [...distractors];
- options.splice((S.quizIdx * 3 + 1) % (options.length + 1), 0, current);
+ const options = shuffledItems([current, ...distractors]);
  const heading = chooseDefinition ? 'Which definition matches this concept?' : 'Which concept matches this definition?';
  const prompt = chooseDefinition ? current.term : current.definition;
  const switchLabel = chooseDefinition ? 'Switch to choosing a concept' : 'Switch to choosing a definition';
