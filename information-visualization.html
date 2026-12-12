@@ -1004,11 +1004,18 @@ function showCompare() {
  const comparisons = diagramComparisons.map(([a, b, similarities, differences]) => ({
   a: byId[a], b: byId[b], similarities, differences
  }));
+ const mockQuestion = mockExamPapers[0].questions.find(question => question.id === 3);
+ comparisons.unshift({
+  a: byId['iv-10-027'],
+  b: byId.t12,
+  title: mockQuestion.title,
+  answer: mockQuestion.answer
+ });
  function update() {
   const query = search.value.trim().toLowerCase();
-  const matches = comparisons.filter(({a, b}) => [a, b].some(term => term.term.toLowerCase().includes(query)));
+  const matches = comparisons.filter(({a, b, title}) => [a.term, b.term, title || ''].some(name => name.toLowerCase().includes(query)));
   count.textContent = `${matches.length} of ${comparisons.length} comparisons.`;
-  results.innerHTML = matches.map(({a, b, similarities, differences}) => `<article class="card"><h3>${E(a.term)} ↔ ${E(b.term)}</h3><dl class="diagram-study-notes"><div><dt>Similarities</dt><dd>${E(similarities)}</dd></div><div><dt>Differences</dt><dd>${E(differences)}</dd></div></dl><div class="cards">${[a, b].map(term => `<div><p class="chip">${E(term.term)}</p><p>${E(term.definition)}</p>${diagramFigure(term) || (lectureNetworkDiagrams.includes(term.id) ? glossaryFigure(term) : '')}</div>`).join('')}</div><details><summary>See deeper explanation and examples</summary>${[a, b].map(term => `<p><strong>${E(term.term)}</strong> ${E(term.explanation)}</p><div class="answer">${E(term.example)}</div>`).join('')}</details></article>`).join('') || '<p>No matching comparisons.</p>';
+  results.innerHTML = matches.map(({a, b, similarities, differences, title, answer}) => `<article class="card"><h3>${E(title || `${a.term} ↔ ${b.term}`)}</h3>${answer ? `<div class="answer">${formatExamAnswer(answer)}</div>` : `<dl class="diagram-study-notes"><div><dt>Similarities</dt><dd>${E(similarities)}</dd></div><div><dt>Differences</dt><dd>${E(differences)}</dd></div></dl>`}<div class="cards">${[a, b].map(term => `<div><p class="chip">${E(term.term)}</p><p>${E(term.definition)}</p>${diagramFigure(term) || (lectureNetworkDiagrams.includes(term.id) ? glossaryFigure(term) : '')}</div>`).join('')}</div><details><summary>See deeper explanation and examples</summary>${[a, b].map(term => `<p><strong>${E(term.term)}</strong> ${E(term.explanation)}</p><div class="answer">${E(term.example)}</div>`).join('')}</details></article>`).join('') || '<p>No matching comparisons.</p>';
  }
  search.oninput = update;
  update();
