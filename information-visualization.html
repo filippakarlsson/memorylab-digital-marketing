@@ -1197,7 +1197,32 @@ function showExams(){sc.innerHTML=`<h1>Past exams</h1><p class="lead">Practise w
  const papers = S.practice === 'mock' ? mockExamPapers : exam.papers.filter(paper => paper.filename);
  showExamPapers(slot, papers);
  return;
-}const typ=S.practice==='long'?[2,3,4,5,8,10,13,14]:S.practice==='writing'?[2,3,4,5,8,10,11,12,13,14]:[1,6,7,9,11,12];slot.innerHTML=`<p class="small">${typ.length} distinct question types. All three original PDFs remain available above under Past exam papers.</p><div class="terms">${exam.questions.filter(q=>typ.includes(q.id)).map(q=>`<div class="card"><span class="chip">Q${q.id} · ${q.marks} marks</span><h3>${E(q.title)}</h3><p>${E(q.prompt)}</p><details><summary>Show model explanation</summary><div class="answer">${formatExamAnswer(q.answer)}</div>${q.note ? `<p class="small">${E(q.note)}</p>` : ''}</details>${[9,10,13,14].includes(q.id)?`<img loading="lazy" class="past-img" src="exam-images/infovis1-${q.page}.png" alt="Original exam figure"/>`:''}</div>`).join('')}</div>`}
+}
+ const questionNumbers = S.practice === 'long' ? [2,3,4,5,8,10,13,14]
+  : S.practice === 'writing' ? [2,3,4,5,8,10,11,12,13,14]
+  : [1,6,7,9,11,12];
+ const banks = [
+  {name: 'Past exam model answers', questions: exam.questions, filename: 'infovis1.pdf'},
+  ...mockExamPapers
+ ];
+ slot.innerHTML = banks.map(paper => {
+  const questions = paper.questions.filter(question => questionNumbers.includes(question.id));
+  return `<section><h2>${E(paper.name)}</h2><div class="terms">${questions.map(question => {
+   const figure = question.figure || (paper.filename && [9,10,13,14].includes(question.id)
+    ? `<img loading="lazy" class="past-img" src="exam-images/infovis1-${question.page}.png" alt="Original exam figure">` : '');
+   return `<article class="card">
+    <span class="chip">Q${question.id} · ${question.marks} marks</span>
+    <h3>${E(question.title)}</h3><p>${E(question.prompt)}</p>
+    <details><summary>Show model explanation</summary>
+     <div class="answer">${formatExamAnswer(question.answer)}</div>
+     ${question.note ? `<p class="small">${E(question.note)}</p>` : ''}
+     ${question.dataCode ? `<details><summary>Show sample data for testing the code</summary><pre class="exam-code" tabindex="0"><code>${E(question.dataCode)}</code></pre></details>` : ''}
+    </details>
+    ${figure}
+   </article>`;
+  }).join('')}</div></section>`;
+ }).join('');
+}
 function renderMockExamInputs(question) {
  return question.auto.rows.map(([label]) => `<label class="row"><span>${E(label)}</span>${opts(label, question.auto.choices)}</label>`).join('');
 }
