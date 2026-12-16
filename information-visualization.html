@@ -1096,37 +1096,49 @@ const lectureTakeaways = [
  ]
 ];
 
-function renderLectureSummaries(lecture) {
- const lectureIds = lecture === 'all' ? course.lectures.map((_, id) => id) : [Number(lecture)];
- return `<section class="card" id="lecture-summaries" aria-labelledby="lecture-summaries-title">
-  <h2 id="lecture-summaries-title">Föreläsningssammanfattningar</h2>
-  ${lectureIds.map(id => {
-   const groups = new Map();
-   for (const term of course.terms.filter(term => term.lecture === id)) {
-    if (!groups.has(term.group)) groups.set(term.group, []);
-    groups.get(term.group).push(term);
-   }
-   const slides = new Map(course.slides.filter(slide => slide.lecture === id).map(slide => [slide.page, slide]));
-   return `<details${lecture === 'all' ? '' : ' open'}>
-    <summary>${E(course.lectures[id])}</summary>
-    <h3>Viktigast att kunna</h3>
-    <ul>${lectureTakeaways[id].map(point => `<li>${E(point)}</li>`).join('')}</ul>
-    <h3>Begrepp, exempel och källbilder</h3>
-    ${[...groups].map(([group, terms]) => `<details>
-     <summary>${E(group)} (${terms.length})</summary>
-     <ul>${terms.map(term => {
-      const sources = [...new Set(term.pages || [])].map(page => slides.get(page)).filter(Boolean);
-      return `<li><strong>${E(term.term)}</strong> ${E(term.definition)}
-       ${term.example ? `<br><span class="small">Exempel · ${E(term.example)}</span>` : ''}
-       ${sources.length ? `<br><span class="small">Källbilder · ${sources.map(slide => `<a href="${E(slide.img)}" target="_blank" rel="noopener">s. ${slide.page}</a>`).join(', ')}</span>` : ''}
-      </li>`;
-     }).join('')}</ul>
-    </details>`).join('')}
-   </details>`;
-  }).join('')}
- </section>`;
+function renderLectureSummary(id) {
+ const topics = new Map();
+ for (const term of course.terms.filter(term => term.lecture === id)) {
+  if (!topics.has(term.group)) topics.set(term.group, []);
+  topics.get(term.group).push(term);
+ }
+ const slides = new Map(course.slides.filter(slide => slide.lecture === id).map(slide => [slide.page, slide]));
+ return `<h1>${E(course.lectures[id])}</h1>
+ <div class="controls">
+  <button class="btn" id="backToSlides">← All Slides</button>
+  <label for="summaryLecture">Föreläsning</label>
+  <select id="summaryLecture">${course.lectures.map((title, index) => `<option value="${index}"${index === id ? ' selected' : ''}>${E(title)}</option>`).join('')}</select>
+ </div>
+ <section class="card">
+  <h2>Viktigast att kunna</h2>
+  <ul>${lectureTakeaways[id].map(point => `<li>${E(point)}</li>`).join('')}</ul>
+ </section>
+ <div class="terms">${[...topics].map(([topic, terms]) => `<section class="card">
+  <h2>${E(topic)}</h2>
+  <ul>${terms.map(term => {
+   const source = (term.pages || []).map(page => slides.get(page)).find(Boolean);
+   return `<li><strong>${E(term.term)}</strong> ${E(term.definition)}
+    ${source ? ` <a href="${E(source.img)}" target="_blank" rel="noopener" aria-label="Källbild, sida ${source.page}">s. ${source.page}</a>` : ''}
+   </li>`;
+  }).join('')}</ul>
+ </section>`).join('')}</div>`;
 }
-function showSlides(){let list=course.slides.filter(x=>S.lecture==='all'||String(x.lecture)===String(S.lecture));S.slideIdx=Math.min(S.slideIdx,list.length-1);const s=list[S.slideIdx];sc.innerHTML=`<h1>All original lecture slides</h1><p class="lead">Browse the original slides from Lectures 00–10.</p><div class="controls">${lectOptions(S.lecture)}<span class="chip">${E(course.lectures[s.lecture])} · page ${s.page} · ${S.slideIdx+1} of ${list.length}</span><button class="btn" id="sPrev">← Previous</button><button class="btn" id="sNext">Next →</button>${s.lecture===8?'<a class="btn" href="source-lectures/_InfoVis-08-Graphs.pdf" target="_blank" rel="noopener">Original PDF</a>':''}</div>${renderLectureSummaries(S.lecture)}<div class="slidebox"><img class="slide" src="${E(s.img)}" alt="${E(s.title)}"/><h3>${E(s.title)}</h3><details><summary>Read extracted slide text</summary><pre>${E(s.text)}</pre></details></div><h2>Slide overview</h2><div class="gallery">${list.map((x,i)=>`<button class="btn" data-slide="${i}"><img src="${E(x.img)}" loading="lazy" alt="page ${x.page}"/><span class="small">${x.page} · ${E(x.title.slice(0,30))}</span></button>`).join('')}</div>`;document.getElementById('lectFilter').onchange=e=>{S.lecture=e.target.value;S.slideIdx=0;showSlides()};document.getElementById('sPrev').onclick=()=>{S.slideIdx=(S.slideIdx-1+list.length)%list.length;showSlides()};document.getElementById('sNext').onclick=()=>{S.slideIdx=(S.slideIdx+1)%list.length;showSlides()};sc.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>{S.slideIdx=Number(b.dataset.slide);showSlides();sc.scrollIntoView({behavior:'smooth',block:'start'})})}
+
+function showLectureSummary(id) {
+ sc.innerHTML = renderLectureSummary(id);
+ document.getElementById('backToSlides').onclick = () => {
+  S.lecture = String(id);
+  S.slideIdx = 0;
+  showSlides();
+  sc.scrollIntoView({block: 'start'});
+ };
+ document.getElementById('summaryLecture').onchange = event => {
+  showLectureSummary(Number(event.target.value));
+  sc.scrollIntoView({block: 'start'});
+ };
+}
+
+function showSlides(){let list=course.slides.filter(x=>S.lecture==='all'||String(x.lecture)===String(S.lecture));S.slideIdx=Math.min(S.slideIdx,list.length-1);const s=list[S.slideIdx];sc.innerHTML=`<h1>All original lecture slides</h1><p class="lead">Browse the original slides from Lectures 00–10.</p><div class="controls">${lectOptions(S.lecture)}<span class="chip">${E(course.lectures[s.lecture])} · page ${s.page} · ${S.slideIdx+1} of ${list.length}</span><button class="btn" id="sPrev">← Previous</button><button class="btn" id="sNext">Next →</button>${s.lecture===8?'<a class="btn" href="source-lectures/_InfoVis-08-Graphs.pdf" target="_blank" rel="noopener">Original PDF</a>':''}</div><div class="controls"><button class="btn primary" id="openLectureSummary">Föreläsningssammanfattning</button></div><div class="slidebox"><img class="slide" src="${E(s.img)}" alt="${E(s.title)}"/><h3>${E(s.title)}</h3><details><summary>Read extracted slide text</summary><pre>${E(s.text)}</pre></details></div><h2>Slide overview</h2><div class="gallery">${list.map((x,i)=>`<button class="btn" data-slide="${i}"><img src="${E(x.img)}" loading="lazy" alt="page ${x.page}"/><span class="small">${x.page} · ${E(x.title.slice(0,30))}</span></button>`).join('')}</div>`;document.getElementById('lectFilter').onchange=e=>{S.lecture=e.target.value;S.slideIdx=0;showSlides()};document.getElementById('openLectureSummary').onclick=()=>{showLectureSummary(s.lecture);sc.scrollIntoView({block:'start'})};document.getElementById('sPrev').onclick=()=>{S.slideIdx=(S.slideIdx-1+list.length)%list.length;showSlides()};document.getElementById('sNext').onclick=()=>{S.slideIdx=(S.slideIdx+1)%list.length;showSlides()};sc.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>{S.slideIdx=Number(b.dataset.slide);showSlides();sc.scrollIntoView({behavior:'smooth',block:'start'})})}
 function stopAudio(){if('speechSynthesis'in window)window.speechSynthesis.cancel();S.utter=null}
 function showAudio(){let grp=course.groups.filter(g=>S.lecture==='all'||String(g.lecture)===String(S.lecture));sc.innerHTML=`<h1>Audio lectures</h1><p class="lead">Choose a cluster to listen to a connected overview of the concepts. The voice uses your browser’s speech system; choose a natural voice from the installed options.</p><div class="controls">${lectOptions(S.lecture)}<select id="voiceSel"><option value="">Default voice</option></select><label>Speed <select id="speed"><option value="0.85">0.85×</option><option value="0.95" selected>0.95×</option><option value="1">1×</option><option value="1.1">1.1×</option></select></label><button class="btn" id="pauseAudio">Pause / Resume</button><button class="btn" id="stopAudio">Stop</button></div><div class="terms">${grp.map(g=>`<div class="card"><span class="chip">${E(course.lectures[g.lecture])}</span><h3>${E(g.title)}</h3><p>${g.slides.length} source slides · ${course.terms.filter(t=>t.lecture===g.lecture && (g.title.toLowerCase().includes(t.group.toLowerCase())||g.slides.some(id=>{let sl=course.slides.find(s=>s.id===id);return sl&&t.pages?.includes(sl.page)}))).length} related terms</p><button class="btn primary" data-speak="${E(g.id)}">Play lesson</button><details><summary>Read what will be spoken</summary><p>${E(scriptForGroup(g))}</p></details></div>`).join('')}</div>`;
  document.getElementById('lectFilter').onchange=e=>{stopAudio();S.lecture=e.target.value;showAudio()};const vs=document.getElementById('voiceSel');function updateVoices(){let voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));vs.innerHTML='<option value="">Default voice</option>'+voices.map(v=>`<option value="${E(v.name)}">${E(v.name)} (${E(v.lang)})</option>`).join('');let pref=voices.find(v=>/Daniel|Alex|Oliver|Aaron|Arthur|James|George/i.test(v.name));if(pref)vs.value=pref.name}if('speechSynthesis'in window){updateVoices();speechSynthesis.onvoiceschanged=updateVoices}document.getElementById('pauseAudio').onclick=()=>{if(!('speechSynthesis'in window))return;if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause()};document.getElementById('stopAudio').onclick=stopAudio;sc.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>{let g=course.groups.find(x=>x.id===b.dataset.speak);stopAudio();if(!('speechSynthesis'in window)){alert('Speech synthesis is not supported in this browser');return}let u=new SpeechSynthesisUtterance(scriptForGroup(g));let voices=speechSynthesis.getVoices();let voice=voices.find(v=>v.name===vs.value);if(voice)u.voice=voice;u.lang='en-GB';u.rate=Number(document.getElementById('speed').value);u.pitch=.95;S.utter=u;speechSynthesis.speak(u)})}
