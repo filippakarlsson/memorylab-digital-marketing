@@ -1028,7 +1028,105 @@ function showCompare() {
  search.oninput = update;
  update();
 }
-function showSlides(){let list=course.slides.filter(x=>S.lecture==='all'||String(x.lecture)===String(S.lecture));S.slideIdx=Math.min(S.slideIdx,list.length-1);const s=list[S.slideIdx];sc.innerHTML=`<h1>All original lecture slides</h1><p class="lead">Browse the original slides from Lectures 00–10.</p><div class="controls">${lectOptions(S.lecture)}<span class="chip">${E(course.lectures[s.lecture])} · page ${s.page} · ${S.slideIdx+1} of ${list.length}</span><button class="btn" id="sPrev">← Previous</button><button class="btn" id="sNext">Next →</button>${s.lecture===8?'<a class="btn" href="source-lectures/_InfoVis-08-Graphs.pdf" target="_blank" rel="noopener">Original PDF</a>':''}</div><div class="slidebox"><img class="slide" src="${E(s.img)}" alt="${E(s.title)}"/><h3>${E(s.title)}</h3><details><summary>Read extracted slide text</summary><pre>${E(s.text)}</pre></details></div><h2>Slide overview</h2><div class="gallery">${list.map((x,i)=>`<button class="btn" data-slide="${i}"><img src="${E(x.img)}" loading="lazy" alt="page ${x.page}"/><span class="small">${x.page} · ${E(x.title.slice(0,30))}</span></button>`).join('')}</div>`;document.getElementById('lectFilter').onchange=e=>{S.lecture=e.target.value;S.slideIdx=0;showSlides()};document.getElementById('sPrev').onclick=()=>{S.slideIdx=(S.slideIdx-1+list.length)%list.length;showSlides()};document.getElementById('sNext').onclick=()=>{S.slideIdx=(S.slideIdx+1)%list.length;showSlides()};sc.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>{S.slideIdx=Number(b.dataset.slide);showSlides();sc.scrollIntoView({behavior:'smooth',block:'start'})})}
+const lectureTakeaways = [
+ [
+  "Bedöm ett diagram utifrån vad läsaren behöver kunna se, till exempel en trend, ett avvikande värde eller en koppling.",
+  "Scatterplot, matris, karta och nätverksdiagram besvarar olika typer av frågor. Börja med datans struktur och välj diagram efter uppgiften.",
+  "Kontrollera axlar, skala och visuell röra. En avkapad axel eller 3D-perspektiv kan överdriva skillnader."
+ ],
+ [
+  "What–Why–How: Vad består datan av? Vad vill läsaren göra? Hur visar eller låter vi läsaren undersöka det?",
+  "Skilj mellan kategoriska, ordinala och kvantitativa attribut. Identifiera även datatypen, till exempel tabell, nätverk, fält eller geometri.",
+  "Beskriv en uppgift som handling + mål, till exempel jämför trender eller hitta en avvikelse. Vid lookup är både mål och plats kända. Vid browse är platsen känd. Vid locate är målet känt. Vid explore är båda okända.",
+  "Anscombes kvartett visar hur samma sammanfattande statistik kan dölja mycket olika mönster."
+ ],
+ [
+  "Marks är grafiska objekt som punkter och linjer. Channels är egenskaper som position, längd och färg som kodar data.",
+  "Expressiveness handlar om att kodningen uttrycker datans egenskaper. Effectiveness handlar om hur lätt läsaren kan uppfatta kodningen.",
+  "Gemensam positionsskala ger ofta noggrannare kvantitativa jämförelser än längd, area eller volym. Hue fungerar bra för kategorier.",
+  "Använd sekventiell färgskala för ordnade värden och divergerande skala runt en meningsfull mittpunkt. En ensam avvikande färg, storlek eller orientering kan ge popout."
+ ],
+ [
+  "Manipulate ändrar den aktuella vyn, till exempel genom att välja, zooma eller panorera. Semantisk zoom byter dessutom vilken information som visas.",
+  "Facet delar upp eller kombinerar vyer. Brushing and linking markerar samma poster i andra vyer. Small multiples låter dig jämföra flera likadana vyer bredvid varandra.",
+  "Reduce minskar det som visas genom filtrering eller aggregering. Filtrering tar bort objekt från vyn. Aggregering sammanfattar flera objekt.",
+  "Overview + detail ger överblick och detaljer i separata vyer. Focus + context visar detaljer tillsammans med omgivningen. Överblick först, zooma och filtrera, sedan detaljer vid behov."
+ ],
+ [
+  "Nycklar bestämmer anordningen. En nyckel kan ge en lista, två en matris. Separera, ordna och linjera så att jämförelser blir enkla.",
+  "Staplar jämför värden mellan kategorier. Linjer visar utveckling längs en ordnad axel. Heatmaps visar värden med färg i en tät matris.",
+  "Ett scatterplot visar relationen mellan två attribut. En SPLOM visar många sådana par och hjälper dig hitta samband, kluster och avvikare.",
+  "Brushing and linking spårar samma observation i flera paneler. Många attribut ger snabbt många paneler, och varje panel visar bara ett attributpar."
+ ],
+ [
+  "Varje variabel har en parallell axel. Varje post är en linje genom sitt värde på varje axel.",
+  "Mellan två axlar med samma riktning ger positiv korrelation ofta relativt parallella linjer, medan negativ korrelation ger många korsningar.",
+  "Axelordning avgör vilka par som går att jämföra direkt. Skalning, saknade värden och överlapp påverkar vad du kan läsa ut.",
+  "Jämför PCP, SPLOM och radiala alternativ. PCP följer poster över många variabler. SPLOM visar attributpar. Stjärnglyfer gör det möjligt att jämföra en profil per objekt."
+ ],
+ [
+  "Venn visar tänkbara kombinationer. Euler visar relevanta relationer som överlapp, inneslutning och åtskilda mängder.",
+  "Jitter och transparens kan visa staplade kategoriska punkter. En heatmap kan visa antal i varje kombination tydligare.",
+  "Parallel sets sammanfattar kategoriska poster i band. Bandets bredd visar antal eller andel, så följ bandet för att se kombinationer över flera kategoriska attribut.",
+  "Mosaic delar upp rektanglar proportionellt, och delningsordningen påverkar vad som är lätt att jämföra. UpSet visar mängdsnitt i en matris med staplar för antal."
+ ],
+ [
+  "Ett träd beskriver förälder–barn-relationer. Rot, löv, djup och delträd hjälper dig beskriva hierarkin.",
+  "Node-link gör vägar synliga. Indrag visar nivåer. Icicle och sunburst uttrycker hierarkin med intilliggande rektanglar eller ringsegment.",
+  "Treemap visar hierarki genom inneslutning. I en additiv hierarki summerar en förälders värde sina barns värden. Jämförelse av area blir svårare med mycket olika proportioner.",
+  "Slice-and-dice växlar delningsriktning. Squarified försöker göra rektanglarna mer kvadratiska. Välj teknik efter om du vill följa vägar eller jämföra värden."
+ ],
+ [
+  "Topologi handlar om noder, kanter, grannar och vägar. Attributuppgifter handlar om värden som hör till noder eller kanter.",
+  "Node-link är bra för att följa vägar men täta nät kan bli röriga. En adjacency matrix visar kopplingar i celler och gör det lätt att slå upp en länk eller leta efter täta grupper.",
+  "I en adjacency matrix påverkar ordningen på rader och kolumner hur tydligt kluster och samband syns. Arc diagrams placerar noderna på en linje och ritar länkar som bågar.",
+  "Edge bundling gör övergripande länkmönster lättare att se men en enskild länk kan bli svår att följa. Sankey visar flöden med band vars bredd kodar mängd."
+ ],
+ [
+  "Skilj mellan att avbilda tid på en rumslig axel och att visa tid genom animation. Ett indexdiagram jämför utveckling från en gemensam referens.",
+  "Överlagrade diagram delar skala men kan skymma varandra. Braided graphs ritar områden så att mindre värden kan förbli synliga. Stacking visar total och bidrag när det är meningsfullt att addera serierna.",
+  "En streamgraph placerar stacken kring en rörlig baslinje. Small multiples med gemensam skala hjälper dig jämföra serier utan överlappning.",
+  "Horizon graphs viker negativa värden och lägger färgband ovanpå varandra för att spara plats. Tidsheatmaps visar många observationer kompakt, och spiraler hjälper dig se återkommande perioder."
+ ],
+ [
+  "En dataglyf representerar en post och kan koda flera attribut med till exempel form, storlek, orientering och färg.",
+  "Välj variabler efter datatyp och uppgift. Kontrollera om kanalerna går att skilja åt, om detaljerna syns och om betraktaren kan lära sig kodningen.",
+  "Chernoff faces mappar attribut till ansiktsdrag som kan få olika mycket uppmärksamhet. Stjärnglyfer använder en axel per variabel och visar en profil per post.",
+  "Position och längd är ofta lättare att jämföra exakt än area eller komplexa former. Profilglyfer, färgikoner och FatFonts har olika styrkor för mönster och exakta värden."
+ ]
+];
+
+function renderLectureSummaries(lecture) {
+ const lectureIds = lecture === 'all' ? course.lectures.map((_, id) => id) : [Number(lecture)];
+ return `<section class="card" id="lecture-summaries" aria-labelledby="lecture-summaries-title">
+  <h2 id="lecture-summaries-title">Föreläsningssammanfattningar</h2>
+  ${lectureIds.map(id => {
+   const groups = new Map();
+   for (const term of course.terms.filter(term => term.lecture === id)) {
+    if (!groups.has(term.group)) groups.set(term.group, []);
+    groups.get(term.group).push(term);
+   }
+   const slides = new Map(course.slides.filter(slide => slide.lecture === id).map(slide => [slide.page, slide]));
+   return `<details${lecture === 'all' ? '' : ' open'}>
+    <summary>${E(course.lectures[id])}</summary>
+    <h3>Viktigast att kunna</h3>
+    <ul>${lectureTakeaways[id].map(point => `<li>${E(point)}</li>`).join('')}</ul>
+    <h3>Begrepp, exempel och källbilder</h3>
+    ${[...groups].map(([group, terms]) => `<details>
+     <summary>${E(group)} (${terms.length})</summary>
+     <ul>${terms.map(term => {
+      const sources = [...new Set(term.pages || [])].map(page => slides.get(page)).filter(Boolean);
+      return `<li><strong>${E(term.term)}</strong> ${E(term.definition)}
+       ${term.example ? `<br><span class="small">Exempel · ${E(term.example)}</span>` : ''}
+       ${sources.length ? `<br><span class="small">Källbilder · ${sources.map(slide => `<a href="${E(slide.img)}" target="_blank" rel="noopener">s. ${slide.page}</a>`).join(', ')}</span>` : ''}
+      </li>`;
+     }).join('')}</ul>
+    </details>`).join('')}
+   </details>`;
+  }).join('')}
+ </section>`;
+}
+function showSlides(){let list=course.slides.filter(x=>S.lecture==='all'||String(x.lecture)===String(S.lecture));S.slideIdx=Math.min(S.slideIdx,list.length-1);const s=list[S.slideIdx];sc.innerHTML=`<h1>All original lecture slides</h1><p class="lead">Browse the original slides from Lectures 00–10.</p><div class="controls">${lectOptions(S.lecture)}<span class="chip">${E(course.lectures[s.lecture])} · page ${s.page} · ${S.slideIdx+1} of ${list.length}</span><button class="btn" id="sPrev">← Previous</button><button class="btn" id="sNext">Next →</button>${s.lecture===8?'<a class="btn" href="source-lectures/_InfoVis-08-Graphs.pdf" target="_blank" rel="noopener">Original PDF</a>':''}</div>${renderLectureSummaries(S.lecture)}<div class="slidebox"><img class="slide" src="${E(s.img)}" alt="${E(s.title)}"/><h3>${E(s.title)}</h3><details><summary>Read extracted slide text</summary><pre>${E(s.text)}</pre></details></div><h2>Slide overview</h2><div class="gallery">${list.map((x,i)=>`<button class="btn" data-slide="${i}"><img src="${E(x.img)}" loading="lazy" alt="page ${x.page}"/><span class="small">${x.page} · ${E(x.title.slice(0,30))}</span></button>`).join('')}</div>`;document.getElementById('lectFilter').onchange=e=>{S.lecture=e.target.value;S.slideIdx=0;showSlides()};document.getElementById('sPrev').onclick=()=>{S.slideIdx=(S.slideIdx-1+list.length)%list.length;showSlides()};document.getElementById('sNext').onclick=()=>{S.slideIdx=(S.slideIdx+1)%list.length;showSlides()};sc.querySelectorAll('[data-slide]').forEach(b=>b.onclick=()=>{S.slideIdx=Number(b.dataset.slide);showSlides();sc.scrollIntoView({behavior:'smooth',block:'start'})})}
 function stopAudio(){if('speechSynthesis'in window)window.speechSynthesis.cancel();S.utter=null}
 function showAudio(){let grp=course.groups.filter(g=>S.lecture==='all'||String(g.lecture)===String(S.lecture));sc.innerHTML=`<h1>Audio lectures</h1><p class="lead">Choose a cluster to listen to a connected overview of the concepts. The voice uses your browser’s speech system; choose a natural voice from the installed options.</p><div class="controls">${lectOptions(S.lecture)}<select id="voiceSel"><option value="">Default voice</option></select><label>Speed <select id="speed"><option value="0.85">0.85×</option><option value="0.95" selected>0.95×</option><option value="1">1×</option><option value="1.1">1.1×</option></select></label><button class="btn" id="pauseAudio">Pause / Resume</button><button class="btn" id="stopAudio">Stop</button></div><div class="terms">${grp.map(g=>`<div class="card"><span class="chip">${E(course.lectures[g.lecture])}</span><h3>${E(g.title)}</h3><p>${g.slides.length} source slides · ${course.terms.filter(t=>t.lecture===g.lecture && (g.title.toLowerCase().includes(t.group.toLowerCase())||g.slides.some(id=>{let sl=course.slides.find(s=>s.id===id);return sl&&t.pages?.includes(sl.page)}))).length} related terms</p><button class="btn primary" data-speak="${E(g.id)}">Play lesson</button><details><summary>Read what will be spoken</summary><p>${E(scriptForGroup(g))}</p></details></div>`).join('')}</div>`;
  document.getElementById('lectFilter').onchange=e=>{stopAudio();S.lecture=e.target.value;showAudio()};const vs=document.getElementById('voiceSel');function updateVoices(){let voices=speechSynthesis.getVoices().filter(v=>v.lang.startsWith('en'));vs.innerHTML='<option value="">Default voice</option>'+voices.map(v=>`<option value="${E(v.name)}">${E(v.name)} (${E(v.lang)})</option>`).join('');let pref=voices.find(v=>/Daniel|Alex|Oliver|Aaron|Arthur|James|George/i.test(v.name));if(pref)vs.value=pref.name}if('speechSynthesis'in window){updateVoices();speechSynthesis.onvoiceschanged=updateVoices}document.getElementById('pauseAudio').onclick=()=>{if(!('speechSynthesis'in window))return;if(speechSynthesis.paused)speechSynthesis.resume();else speechSynthesis.pause()};document.getElementById('stopAudio').onclick=stopAudio;sc.querySelectorAll('[data-speak]').forEach(b=>b.onclick=()=>{let g=course.groups.find(x=>x.id===b.dataset.speak);stopAudio();if(!('speechSynthesis'in window)){alert('Speech synthesis is not supported in this browser');return}let u=new SpeechSynthesisUtterance(scriptForGroup(g));let voices=speechSynthesis.getVoices();let voice=voices.find(v=>v.name===vs.value);if(voice)u.voice=voice;u.lang='en-GB';u.rate=Number(document.getElementById('speed').value);u.pitch=.95;S.utter=u;speechSynthesis.speak(u)})}
