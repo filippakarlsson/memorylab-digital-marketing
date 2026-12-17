@@ -28,6 +28,11 @@
 .mock-figure{width:100%;max-width:680px}
 .plot-reference{background:#fff;border:1px solid #d0e1e8;padding:12px;margin:12px 0;overflow:auto}
 .plot-reference svg{display:block;max-width:100%;height:auto}
+.plot-practice-questions{grid-template-columns:minmax(0,1fr)}
+.plot-practice-questions .card{min-width:0;overflow-wrap:anywhere}
+.plot-practice-questions .exam-code{min-width:0;max-width:100%;overflow-x:auto;white-space:pre}
+.plot-practice-questions summary{touch-action:manipulation}
+.plot-practice-questions textarea{font-size:max(16px,1em)}
 .diagram-task-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
 .diagram-task-grid h3{margin-top:0}.diagram-task-grid ol{padding-inline-start:1.55rem;margin-bottom:0}
 .diagram-task-grid li{padding-inline-start:.25rem;margin:.5rem 0;line-height:1.5}
@@ -1372,7 +1377,7 @@ function showPlotPractice() {
  const questions = [...plotPracticeQuestions, ...mockPlotQuestions];
  sc.innerHTML = `<h1>Plot practice</h1>
  <p class="lead">Recreate each reference chart with Observable Plot code, then compare your answer with the model solution.</p>
- <div class="terms">${questions.map(([id, title, prompt, code, explanation, figure, source, dataCode], index) => {
+ <div class="terms plot-practice-questions">${questions.map(([id, title, prompt, code, explanation, figure, source, dataCode], index) => {
   const draftKey = 'plot-practice-' + id;
   return `<article class="card">
    <h2>${source ? E(source + ' · ' + title) : `Plot ${index + 1}`}</h2>
